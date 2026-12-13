@@ -36,3 +36,17 @@ Repositories that promote changes through a `staging` branch also set:
 - A pull request with no passing status check remains open for manual review.
 
 Update `default.json` through a pull request to change the policy for every repository that extends this preset.
+
+## Private packages
+
+`@team401/*` packages come from GitHub Packages
+(`https://npm.pkg.github.com`). The preset sets `npmrc` to that scope and sets
+`npmrcMerge` to `false`, so Renovate ignores the repository `.npmrc`. That file
+has `//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}` for CI, and the
+placeholder is empty in Renovate's sandbox, which made lockfile updates fail
+with 401.
+
+Renovate authenticates with the GitHub App installation token, which has
+`packages: read`. No secret is needed. If the organization ever moves the
+packages, add a host rule for the new registry and keep the token in the Mend
+app settings at developer.mend.io, never in this repository.
