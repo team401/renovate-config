@@ -24,6 +24,8 @@
   "automergeType": "pr",
   "platformAutomerge": false,
   "ignoreTests": false,
+  "npmrc": "@team401:registry=https://npm.pkg.github.com/",
+  "npmrcMerge": false,
   "lockFileMaintenance": {
     "enabled": true,
     "automerge": true,
