@@ -34,6 +34,9 @@ Repositories that promote changes through a `staging` branch also set:
   platform automerge, so repositories without branch protection still wait for
   CI.
 - A pull request with no passing status check remains open for manual review.
+- Renovate rebases a pull request only when it has a conflict, which avoids a CI
+  run on every open pull request after each merge. An update can therefore merge
+  without a test run against the newest base branch.
 
 Update `default.json` through a pull request to change the policy for every repository that extends this preset.
 

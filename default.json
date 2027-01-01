@@ -18,7 +18,7 @@
   "prHourlyLimit": 2,
   "prConcurrentLimit": 8,
   "minimumReleaseAge": "3 days",
-  "rebaseWhen": "behind-base-branch",
+  "rebaseWhen": "conflicted",
   "semanticCommits": "enabled",
   "rangeStrategy": "auto",
   "automergeType": "pr",
